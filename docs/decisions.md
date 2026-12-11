@@ -1,0 +1,10 @@
+# Technical decisions
+
+| Context | Decision | Why | Alternative and tradeoff | Consequence |
+| --- | --- | --- | --- | --- |
+| React Native, Swift, and CSS need a common palette. | Generate platform files from one JSON source. | Values can be updated in one place and emitted in each platform's format. | Hand-maintained exports permit platform-specific edits and require synchronizing repeated values. | Token edits require regeneration. CSS exposes colors, while the native outputs also carry type and layout tokens. |
+| App screens share structure and state conventions across four instruments and two themes. | Use semantic tokens, paired Paper and Night colors, and per-instrument accents. | The same component anatomy can express a distinct instrument and remain readable on either ground. | Direct colors let a component pick its own palette and require choosing colors for each theme at every use. | Consumers resolve the theme and instrument before applying state colors. |
+| The web export needs both explicit and system-driven theme selection. | Supply a Paper-default CSS entry point and an opt-in system-aware entry point. | Consumers can follow OS appearance while keeping explicit theme scopes. | The base stylesheet alone keeps selection under application control and requires the consumer to handle OS appearance. | Web consumers select an entry point. Explicit `data-theme` scopes still take precedence with the automatic stylesheet. |
+| Swift consumers need a versioned dependency. | Expose the generated Swift directory as the `SmallCurrentsDesign` library product. | SwiftPM can fetch a pinned revision without a sibling checkout. | Using the generated Swift file directly gives consumers control over updates and requires managing the copy. | Consumers can resolve a tag through SwiftPM and still bundle fonts in their own targets. |
+
+The token pipeline and theming are implemented in the [generator](../scripts/generate-tokens.py). The Swift library is declared in [Package.swift](../Package.swift). Alternatives describe implementation tradeoffs. Historical consideration of those alternatives is not recorded.

@@ -20,6 +20,143 @@ The design system for Small Currents' four instruments: SC-01 Break, SC-02 Trace
 | `icons/gauge/`                   | Gauge's Ticks icon: SVG and 1024 masters, the macOS iconset, and the menu-bar template glyph.                                  |
 | `style-guide/index.html`         | The editorial style guide as one self-contained page; the starting point for the studio homepage.                              |
 
+## Use the tokens in another project
+
+Use the platform export below for theme-aware colors. The examples use Scratch's cyanotype accent for status text. Use your instrument's accent for text, thin lines, and dots, and its selection token for selected surfaces. See the [design system rules](docs/design-system.md) and [token source](tokens/tokens.json).
+
+### Install for CSS, React, or React Native
+
+Merge this into your app's `package.json`, run your package manager's install command, and commit the lockfile. This example pins `v1.8.2` from the [GitHub tags](https://github.com/jforaker/small-currents-design/tags).
+
+```json
+{
+  "dependencies": {
+    "small-currents-design": "github:jforaker/small-currents-design#v1.8.2"
+  }
+}
+```
+
+### CSS
+
+Add the import at the top of your global stylesheet using a build tool that resolves package imports.
+
+```css
+@import "small-currents-design/auto.css";
+
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.reading-status {
+  background-color: var(--raised);
+  border-bottom: 1px solid var(--rule);
+}
+
+.reading-status__state {
+  color: var(--scratch-accent);
+}
+```
+
+```html
+<section class="reading-status">
+  <h2>Reading</h2>
+  <p class="reading-status__state">Ready</p>
+</section>
+```
+
+`auto.css` follows the system color scheme. Use `small-currents-design/css` for a Paper default. Both support `data-theme="paper"` and `data-theme="night"` on `<html>` or a themed subtree, with `light` and `dark` as aliases. For a site without a build step, serve [both generated CSS files](exports/css/) next to your stylesheet and use `@import "./auto-theme.css";` or `@import "./tokens.css";`.
+
+### React (web)
+
+Import the CSS once in your app entry point (or root layout). React components can use the same CSS custom properties in stylesheets or inline styles. The package root is the React Native API.
+
+```js
+import 'small-currents-design/auto.css';
+```
+
+```jsx
+import React from 'react';
+
+export function ReadingStatus() {
+  return (
+    <section style={{ backgroundColor: 'var(--raised)', color: 'var(--ink)' }}>
+      <h2>Reading</h2>
+      <p style={{ color: 'var(--scratch-accent)' }}>Ready</p>
+    </section>
+  );
+}
+```
+
+### React Native
+
+Use `useTokens(instrument, override?)` in a component. The hook follows the system by default. Pass `'paper'` or `'night'` as the second argument when the app has an explicit theme preference. This example uses `Barlow-Regular`, which the app registers as a font. See [Fonts](#fonts).
+
+```tsx
+import { Text, View } from 'react-native';
+import { space, type, useTokens } from 'small-currents-design';
+
+export function ReadingStatus() {
+  const tokens = useTokens('scratch');
+
+  return (
+    <View style={{ backgroundColor: tokens.raised, padding: space[4] }}>
+      <Text accessibilityRole="header" style={[type.heading, { color: tokens.ink }]}>
+        Reading
+      </Text>
+      <Text style={[type.body, { color: tokens.accent }]}>Ready</Text>
+    </View>
+  );
+}
+```
+
+Use `tokensFor('scratch', 'paper')` when you need an explicit theme outside a React component.
+
+### Swift Package Manager
+
+In SwiftPM, add this entry to the `dependencies` array in `Package.swift`.
+
+```swift
+.package(url: "https://github.com/jforaker/small-currents-design.git", exact: "1.8.2")
+```
+
+Add the library to your app target's `dependencies` array.
+
+```swift
+.product(name: "SmallCurrentsDesign", package: "small-currents-design")
+```
+
+In Xcode, add the same URL under **File → Add Package Dependencies**, select the exact version `1.8.2`, and add `SmallCurrentsDesign` to your target. See [Apple's Xcode instructions](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app/).
+
+Commit your app's `Package.resolved`. The package supports iOS 15+ and macOS 14+.
+
+Use `.color` for SwiftUI or `.platform` for `UIColor` and `NSColor`. Colors follow the effective appearance. Register `Barlow-Regular` in the app to use `ScratchType.heading.font`.
+
+```swift
+import SwiftUI
+import SmallCurrentsDesign
+
+struct ReadingStatus: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: ScratchSpace.s2) {
+            Text("Reading")
+                .font(ScratchType.heading.font)
+                .foregroundStyle(ScratchTokens.ink.color)
+                .accessibilityAddTraits(.isHeader)
+
+            Text("Ready")
+                .foregroundStyle(ScratchTokens.scratchAccent.color)
+        }
+        .padding(ScratchSpace.s4)
+        .background(ScratchTokens.raised.color)
+    }
+}
+```
+
+### Example prompt for a coding agent
+
+> Use `small-currents-design` tokens in this project. Follow the README example for the project's platform. Keep the project's existing theme preference, and use semantic tokens for backgrounds, text, and borders. Use the accent and selection tokens for this instrument. Check the design system rules before styling components.
+
 ## Changing a value
 
 1. Edit `tokens/tokens.json`.
@@ -34,10 +171,6 @@ The design system for Small Currents' four instruments: SC-01 Break, SC-02 Trace
 Import `small-currents-design/css` (or `small-currents-design/tokens.css`) to use every color as a semantic custom property: `--ground`, `--raised`, `--track`, `--ink`, `--ink-soft`, `--label`, `--rule`, `--rule-strong`, `--sand`, `--nominal`, `--nominal-selection`, `--nominal-chart-fill`, `--phosphor`, `--phosphor-selection`, `--phosphor-chart-fill`, `--scratch-accent`, `--scratch-selection`, `--scratch-chart-fill`, `--gauge-accent`, `--gauge-selection`, `--gauge-chart-fill`, `--window`, `--ochre`, `--clay`, `--survey`, and `--survey-wash`.
 
 The guide's color names are available too. Fixed colors use `--paper`, `--night`, `--card`, `--graphite`, `--chalk`, `--stone`, `--ash`, `--track-paper`, `--track-night`, `--ink-soft-paper`, `--ink-soft-night`, `--sand-paper`, and `--sand-night`. The theme-aware pigment aliases are `--kelp`, `--phosphor`, `--cyanotype`, `--slate`, `--ochre`, `--clay`, and `--survey`.
-
-The stylesheet defaults to Paper. Add `data-theme="night"` (or `data-theme="dark"`) to any element to switch it and its descendants to Night; `paper` and `light` are also supported.
-
-For a CSS-only system theme, import `small-currents-design/auto.css` instead. It applies the complete Night token set under `prefers-color-scheme: dark`, while explicit `data-theme` values on the root or a subtree still win.
 
 ## Fonts
 
@@ -55,7 +188,3 @@ The fonts are bundled in each app, not here. All three are under the SIL Open Fo
 
 The same system lives as two claude.ai artifacts:
 **Small Currents Design System** and **Small Currents Style Guide**. When values change, update this repo and the artifact together so they don't drift.
-
-## Swift Package Manager
-
-Add `https://github.com/jforaker/small-currents-design.git` as a versioned Swift package dependency (starting with v1.7.2), then add the `SmallCurrentsDesign` library product to your target. Import `SmallCurrentsDesign` to use the generated `ScratchTokens`, `ScratchType`, and related public types. Commit your app's `Package.resolved` so builds use the same revision. SwiftPM fetches the tokens automatically; no sibling checkout is required. Fonts remain bundled by each app.
