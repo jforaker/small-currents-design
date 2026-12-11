@@ -88,6 +88,37 @@ export function ReadingStatus() {
 }
 ```
 
+### Paper / Night switch in React
+
+Install a revision of this package that includes the theme switch exports. Copy the bootstrap script into your app's public directory so it is served as a static file. For example, from a Vite app's root:
+
+```sh
+mkdir -p public
+cp node_modules/small-currents-design/exports/web/theme-init.js public/small-currents-theme-init.js
+```
+
+Add this classic script to the document's `<head>` before styles and the React entry point. Use the public URL for your deployment and leave off `async`, `defer`, and `type="module"` so it restores the choice before the first paint.
+
+```html
+<script src="/small-currents-theme-init.js"></script>
+```
+
+Import the component and its styles in your React app:
+
+```jsx
+import 'small-currents-design/auto.css';
+import 'small-currents-design/theme-switch.css';
+import { ThemeSwitch } from 'small-currents-design/theme-switch/react';
+
+export function App() {
+  return <header><ThemeSwitch /></header>;
+}
+```
+
+Use `var(--ground)` and `var(--ink)` for your app's background and text. The page and icon follow the system color scheme until the first click. The switch then sets `data-theme` on `<html>` and saves the Paper or Night choice in local storage. If your React framework hydrates `<html>` itself, put `suppressHydrationWarning` on that element so React accepts the theme attribute set by the head script.
+
+For other web consumers, use the same head script and styles, then call `mountThemeSwitch(container)` from `small-currents-design/theme-switch`. It appends the button to an existing DOM element and returns a cleanup function.
+
 ### React Native
 
 Use `useTokens(instrument, override?)` in a component. The hook follows the system by default. Pass `'paper'` or `'night'` as the second argument when the app has an explicit theme preference. This example uses `Barlow-Regular`, which the app registers as a font. See [Fonts](#fonts).

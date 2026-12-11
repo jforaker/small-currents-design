@@ -12,8 +12,27 @@
     "./auto.css": "./exports/css/auto-theme.css",
     "./auto-theme.css": "./exports/css/auto-theme.css",
     "./tokens.json": "./tokens/tokens.json",
+    "./theme-switch": "./exports/web/theme-switch.ts",
+    "./theme-switch/react": "./exports/web/theme-switch-react.ts",
+    "./theme-switch.css": "./exports/web/theme-switch.css",
+    "./theme-init.js": "./exports/web/theme-init.js",
     "./*": "./*"
   },
-  "files": ["tokens", "exports", "icons"],
-  "peerDependencies": { "react-native": "*" }
+  "files": [
+    "tokens",
+    "exports",
+    "icons"
+  ],
+  "peerDependencies": {
+    "react-native": "*",
+    "react": ">=16.8"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  }
 }

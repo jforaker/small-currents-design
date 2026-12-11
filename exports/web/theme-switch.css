@@ -1,0 +1,33 @@
+.sc-theme-toggle {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+.sc-theme-toggle:hover {
+  color: var(--survey);
+}
+.sc-theme-toggle:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+.sc-theme-icon {
+  width: 32px;
+  height: 32px;
+}
+.sc-theme-icon-night {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sc-theme-icon-paper { display: none; }
+  :root:not([data-theme]) .sc-theme-icon-night { display: block; }
+}
+:root:is([data-theme="night"], [data-theme="dark"]) .sc-theme-icon-paper { display: none; }
+:root:is([data-theme="night"], [data-theme="dark"]) .sc-theme-icon-night { display: block; }
