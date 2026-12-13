@@ -1,6 +1,6 @@
 {
   "name": "small-currents-design",
-  "version": "1.8.2",
+  "version": "1.9.0",
   "private": true,
   "description": "Small Currents design tokens and exports",
   "main": "exports/react-native/tokens.ts",

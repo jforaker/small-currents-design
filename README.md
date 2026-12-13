@@ -26,12 +26,12 @@ Use the platform export below for theme-aware colors. The examples use Scratch's
 
 ### Install for CSS, React, or React Native
 
-Merge this into your app's `package.json`, run your package manager's install command, and commit the lockfile. This example pins `v1.8.2` from the [GitHub tags](https://github.com/jforaker/small-currents-design/tags).
+Merge this into your app's `package.json`, run your package manager's install command, and commit the lockfile. This example pins `v1.9.0` from the [GitHub tags](https://github.com/jforaker/small-currents-design/tags).
 
 ```json
 {
   "dependencies": {
-    "small-currents-design": "github:jforaker/small-currents-design#v1.8.2"
+    "small-currents-design": "github:jforaker/small-currents-design#v1.9.0"
   }
 }
 ```
@@ -90,7 +90,7 @@ export function ReadingStatus() {
 
 ### Paper / Night switch in React
 
-Install a revision of this package that includes the theme switch exports. Copy the bootstrap script into your app's public directory so it is served as a static file. For example, from a Vite app's root:
+The web theme switch is available from v1.9.0. Copy the bootstrap script into your app's public directory so it is served as a static file. For example, from a Vite app's root:
 
 ```sh
 mkdir -p public
@@ -148,7 +148,7 @@ Use `tokensFor('scratch', 'paper')` when you need an explicit theme outside a Re
 In SwiftPM, add this entry to the `dependencies` array in `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/jforaker/small-currents-design.git", exact: "1.8.2")
+.package(url: "https://github.com/jforaker/small-currents-design.git", exact: "1.9.0")
 ```
 
 Add the library to your app target's `dependencies` array.
@@ -157,7 +157,7 @@ Add the library to your app target's `dependencies` array.
 .product(name: "SmallCurrentsDesign", package: "small-currents-design")
 ```
 
-In Xcode, add the same URL under **File → Add Package Dependencies**, select the exact version `1.8.2`, and add `SmallCurrentsDesign` to your target. See [Apple's Xcode instructions](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app/).
+In Xcode, add the same URL under **File → Add Package Dependencies**, select the exact version `1.9.0`, and add `SmallCurrentsDesign` to your target. See [Apple's Xcode instructions](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app/).
 
 Commit your app's `Package.resolved`. The package supports iOS 15+ and macOS 14+.
 
@@ -194,7 +194,7 @@ struct ReadingStatus: View {
 2. Run `python3 scripts/generate-tokens.py`.
    This writes the React Native, CSS and Swift exports. Never edit the generated files by hand.
 3. Update `docs/design-system.md` if a rule changed.
-4. Bump `version` in `package.json`, merge, and tag the release to match (`v1.6.0`).
+4. Bump `version` in `package.json`, merge, and tag the release to match.
 5. In each app, bump the `small-currents-design` dependency to the new tag. When migrating from `@scratch-studios/design`, also update imports and any native file references into `node_modules`.
 
 ## CSS colors
