@@ -7,6 +7,29 @@ def q(s): return json.dumps(s)
 def num(v):
     v=float(str(v).replace('px','')); return int(v) if v==int(v) else round(v,2)
 toks=t['color']['tokens']
+palettes = t['color']['palettes']
+token_names = {token['name'] for token in toks}
+for name, roles in palettes.items():
+    if set(roles) != {'accent', 'selection', 'chartFill'}:
+        raise ValueError(f"{name} needs accent, selection and chartFill")
+    missing = set(roles.values()) - token_names
+    if missing:
+        raise ValueError(f"{name} refers to unknown colors: {sorted(missing)}")
+    if name in token_names and roles['accent'] != name:
+        raise ValueError(f"{name} would shadow a CSS token")
+
+# Keep the original app presets working as the palette grows.
+presets = {
+    'break': ('SC-01', 'kelp'),
+    'trace': ('SC-02', 'phosphor'),
+    'scratch': ('SC-03', 'cyanotype'),
+    'gauge': ('SC-04', 'slate'),
+}
+instrument_lines = []
+for app, (model, palette) in presets.items():
+    roles = ', '.join(f"{role}: '{camel(token)}'" for role, token in palettes[palette].items())
+    instrument_lines.append(f"  {app}: {{ model: '{model}', {roles} }},")
+
 def theme(th):
     lines=[]
     for x in toks:
@@ -57,10 +80,7 @@ export type ThemeColors = {{ [K in ColorToken]: string }};
 
 /** Each instrument owns one accent and the two grounds tinted from it. */
 export const instruments = {{
-  break: {{ model: 'SC-01', accent: 'nominal', selection: 'nominalSelection', chartFill: 'nominalChartFill' }},
-  trace: {{ model: 'SC-02', accent: 'phosphor', selection: 'phosphorSelection', chartFill: 'phosphorChartFill' }},
-  scratch: {{ model: 'SC-03', accent: 'scratchAccent', selection: 'scratchSelection', chartFill: 'scratchChartFill' }},
-  gauge: {{ model: 'SC-04', accent: 'gaugeAccent', selection: 'gaugeSelection', chartFill: 'gaugeChartFill' }},
+{chr(10).join(instrument_lines)}
 }} as const satisfies Record<string, {{ model: string; accent: ColorToken; selection: ColorToken; chartFill: ColorToken }}>;
 
 export type Instrument = keyof typeof instruments;
@@ -135,12 +155,10 @@ def css_theme(th):
     for x in toks:
         v=x['value']; v=v if isinstance(v,str) else v[th]
         lines.append(f"  /* {x['usage']} */\n  --{x['name']}: {v};")
-    lines.extend([
-        "  /* Style-guide pigment aliases. These follow the active theme. */",
-        "  --kelp: var(--nominal);",
-        "  --cyanotype: var(--scratch-accent);",
-        "  --slate: var(--gauge-accent);",
-    ])
+    lines.append("  /* Style-guide pigment aliases. These follow the active theme. */")
+    for name, palette in palettes.items():
+        if name != palette['accent']:
+            lines.append(f"  --{name}: var(--{palette['accent']});")
     return '\n'.join(lines)
 
 def token_value(name, th):

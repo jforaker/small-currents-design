@@ -1,28 +1,20 @@
 # Small Currents Design
 
-[link](https://jforaker.github.io/small-currents-design/style-guide/)
+[Style guide](https://jforaker.github.io/small-currents-design/style-guide/) · [Design rules](docs/design-system.md) · [Version tags](https://github.com/jforaker/small-currents-design/tags)
 
-The design system for Small Currents' four instruments: SC-01 Break, SC-02 Trace, SC-03 Scratch and SC-04 Gauge. Quiet, instrument-like software that looks like a well-made field notebook.
+Small Currents is a design system for the web, React Native and Swift. A single [token file](tokens/tokens.json) defines the palette, type scale, spacing and radii. Each platform gets names and values it can use directly.
 
-## What's here
+The [color guide](https://jforaker.github.io/small-currents-design/style-guide/#color) shows how an accent works in context. Try Kelp on the activity chart, switch to Night, then copy the reference for your platform. Break, Trace, Scratch and Gauge are examples of apps using these colors.
 
-| Path                             | What                                                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `tokens/tokens.json`             | **The source of truth.** Every color (Paper and Night), the type styles, spacing and radius.                                   |
-| `docs/design-system.md`          | The rules: color, verdicts, state grounds, type, marks, app icons, layout and voice.                                           |
-| `components/`                    | Seven component specs (`README.md`) with HTML previews: Reading, Navigation, Chart, Verdict, Ring button, Pills, Settings row. |
-| `exports/react-native/tokens.ts` | Generated for the apps. **Don't edit it by hand.**                                                                             |
-| `exports/css/tokens.css`         | Generated CSS custom properties for web projects. **Don't edit it by hand.**                                                   |
-| `scripts/generate-tokens.py`     | Regenerates the export from `tokens.json`.                                                                                     |
-| `icons/break/`                   | Break's Peel icon: the iOS 1024 icon, Icon Composer layers and Android mipmaps.                                                |
-| `icons/trace/`                   | Trace's Signal icon (reference PNG).                                                                                           |
-| `icons/scratch/`                 | Scratch's Stroke icon.                                                                                                         |
-| `icons/gauge/`                   | Gauge's Ticks icon: SVG and 1024 masters, the macOS iconset, and the menu-bar template glyph.                                  |
-| `style-guide/index.html`         | The editorial style guide as one self-contained page; the starting point for the studio homepage.                              |
+| Platform | What ships |
+| --- | --- |
+| Web | [CSS colors](exports/css/), system appearance and a [Paper / Night switch](exports/web/) for JavaScript and React |
+| React Native | [TypeScript tokens](exports/react-native/tokens.ts), appearance hook and app presets |
+| Swift | [SmallCurrentsDesign](Package.swift) for SwiftUI, AppKit and UIKit |
 
 ## Use the tokens in another project
 
-Use the platform export below for theme-aware colors. The examples use Scratch's cyanotype accent for status text. Use your instrument's accent for text, thin lines, and dots, and its selection token for selected surfaces. See the [design system rules](docs/design-system.md) and [token source](tokens/tokens.json).
+Start with the shared surfaces and ink. Pick an accent family for text, lines and dots. Its selection color covers an active row and its chart fill fades below a line. The examples use Cyanotype. Some identifiers keep their original app names for compatibility.
 
 ### Install for CSS, React, or React Native
 
@@ -121,7 +113,25 @@ For other web consumers, use the same head script and styles, then call `mountTh
 
 ### React Native
 
-Use `useTokens(instrument, override?)` in a component. The hook follows the system by default. Pass `'paper'` or `'night'` as the second argument when the app has an explicit theme preference. This example uses `Barlow-Regular`, which the app registers as a font. See [Fonts](#fonts).
+Use the color tables directly when your app manages appearance. The guide’s React Native copy option gives the reference for the displayed theme.
+
+```tsx
+import { useColorScheme } from 'react-native';
+import { colors } from 'small-currents-design';
+
+export function useAppColors() {
+  const theme = useColorScheme() === 'dark' ? 'night' : 'paper';
+  const palette = colors[theme];
+  return {
+    ...palette,
+    accent: palette.scratchAccent,
+    selection: palette.scratchSelection,
+    chartFill: palette.scratchChartFill,
+  };
+}
+```
+
+For an existing preset, `useTokens('scratch')` resolves those three roles and follows system appearance. Pass `'paper'` or `'night'` as the second argument to override it. Register [Barlow](#fonts) in your app for the heading below.
 
 ```tsx
 import { Text, View } from 'react-native';
@@ -184,28 +194,38 @@ struct ReadingStatus: View {
 }
 ```
 
-### Example prompt for a coding agent
+## Developing the style guide
 
-> Use `small-currents-design` tokens in this project. Follow the README example for the project's platform. Keep the project's existing theme preference, and use semantic tokens for backgrounds, text, and borders. Use the accent and selection tokens for this instrument. Check the design system rules before styling components.
+Install Node.js 22 and Python 3. The browser tests use Google Chrome. From the repo root, run these commands.
 
-## Changing a value
+```sh
+npm ci
+npm run dev
+```
 
-1. Edit `tokens/tokens.json`.
-2. Run `python3 scripts/generate-tokens.py`.
-   This writes the React Native, CSS and Swift exports. Never edit the generated files by hand.
-3. Update `docs/design-system.md` if a rule changed.
-4. Bump `version` in `package.json`, merge, and tag the release to match.
-5. In each app, bump the `small-currents-design` dependency to the new tag. When migrating from `@scratch-studios/design`, also update imports and any native file references into `node_modules`.
+Open [the local guide](http://127.0.0.1:8000/style-guide/) and refresh after editing. The dev server builds JavaScript in memory. For token changes, regenerate the CSS as well.
 
-## CSS colors
+| Command | Purpose |
+| --- | --- |
+| `npm run generate` | Regenerate CSS, React Native, Swift and the browser bundle from source. |
+| `npm run build:guide` | Rebuild only the checked-in browser bundle. |
+| `npm test` | Check token references, preset compatibility and the guide in headless Chrome. |
+| `swift build` | Compile the Swift package on macOS. |
 
-Import `small-currents-design/css` (or `small-currents-design/tokens.css`) to use every color as a semantic custom property: `--ground`, `--raised`, `--track`, `--ink`, `--ink-soft`, `--label`, `--rule`, `--rule-strong`, `--sand`, `--nominal`, `--nominal-selection`, `--nominal-chart-fill`, `--phosphor`, `--phosphor-selection`, `--phosphor-chart-fill`, `--scratch-accent`, `--scratch-selection`, `--scratch-chart-fill`, `--gauge-accent`, `--gauge-selection`, `--gauge-chart-fill`, `--window`, `--ochre`, `--clay`, `--survey`, and `--survey-wash`.
+To add an accent, define three Paper / Night pairs in [tokens.json](tokens/tokens.json) and reference them in `color.palettes` under `accent`, `selection` and `chartFill`. The guide picks up the family automatically. An example icon in [color.js](style-guide/color.js) is optional.
 
-The guide's color names are available too. Fixed colors use `--paper`, `--night`, `--card`, `--graphite`, `--chalk`, `--stone`, `--ash`, `--track-paper`, `--track-night`, `--ink-soft-paper`, `--ink-soft-night`, `--sand-paper`, and `--sand-night`. The theme-aware pigment aliases are `--kelp`, `--phosphor`, `--cyanotype`, `--slate`, `--ochre`, `--clay`, and `--survey`.
+## Releasing a change
+
+1. Edit the token source or component. Update the [design rules](docs/design-system.md) and add a [changelog entry](CHANGELOG.md) describing the impact on consumers.
+2. For a package release, run `npm version minor --no-git-tag-version` for an additive feature. Use `patch` for a fix and `major` for a breaking change. Update the install examples to match. Guide-only edits can ship separately.
+3. Run `npm run generate`, `npm test` and `swift build`. Review both themes and commit the generated changes with the source.
+4. After the checks pass on the merged commit, create an annotated tag matching the package version and push that tag. Consumers can then update the tag and their lockfile.
+
+[CI](.github/workflows/check.yml) rebuilds the outputs, runs the tests and compiles Swift. A pushed version tag also gets checked against the package version. CI does not publish packages or create tags.
 
 ## Fonts
 
-The fonts are bundled in each app, not here. All three are under the SIL Open Font License, from the google/fonts repo:
+Apps bundle their own fonts. The guide keeps the weights it uses in [style-guide/fonts](style-guide/fonts/). All three families come from google/fonts under the SIL Open Font License.
 
 - Barlow (Light, Regular, Medium)
 - IBM Plex Mono (Light, Regular, Medium)
@@ -213,9 +233,4 @@ The fonts are bundled in each app, not here. All three are under the SIL Open Fo
 
 ## Publishing the style guide
 
-`style-guide/index.html` runs as is on any static host (GitHub Pages, Netlify, Cloudflare Pages). Its fonts and images are embedded in the page.
-
-## Mirrors
-
-The same system lives as two claude.ai artifacts:
-**Small Currents Design System** and **Small Currents Style Guide**. When values change, update this repo and the artifact together so they don't drift.
+Open [the guide](style-guide/index.html) directly or serve the repository root on a static host. Keep `exports/`, `icons/` and `tokens/` alongside `style-guide/` so the styles, theme bootstrap, app icons and source links resolve.

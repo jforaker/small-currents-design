@@ -1,14 +1,14 @@
 ---
 id: small-currents-design
-title: Small Currents Design — shared design system for four apps
+title: Small Currents Design — one palette across web and native apps
 category: project
 kind: fact
-summary: Small Currents Design provides shared design tokens, component specs, and icons for Break, Trace, Scratch, and Gauge. The design package is released on GitHub at v1.8.2 and its browser guide is labeled a working draft. Jake uses it for his personal projects. Individual app distribution is not recorded.
-tags: [design-system, design-tokens, react-native, swift, swiftpm, css, theming, component-specs]
+summary: Small Currents Design generates CSS, React Native and Swift tokens from a single source. The interactive guide shows how an accent changes the same interface in Paper and Night.
+tags: [design-system, design-tokens, react-native, swift, swiftpm, css, theming, release-engineering]
 visibility: public
 clearance: pending
 verification: evidenced
-updated: 2026-12-10
+updated: 2026-12-14
 evidence:
   - kind: repository
     label: Small Currents Design source repository and README
@@ -18,31 +18,33 @@ evidence:
 related: []
 project:
   name: Small Currents Design
-  tagline: Shared design tokens and component rules for four Small Currents apps.
+  tagline: One token source for the web, React Native and Swift.
   status: shipped
-  statusDetail: The design package is tagged v1.8.2 on GitHub, and the README links to a hosted working-draft guide. The guide also runs locally on a static server. The Node package is marked private in package.json. Jake is the sole user and uses it for his personal projects.
+  statusDetail: The private Node package and Swift library use Git tags. Version 1.9.0 introduced the Paper / Night switch for web apps.
   ownership: independent
   featured: false
   domains: [Design systems, Cross-platform UI]
   stack: [Python, JSON, TypeScript, React Native, Swift, SwiftPM, CSS, HTML]
   highlights:
     - Generates React Native and Swift tokens and CSS color stylesheets from a single JSON source.
-    - Defines Paper and Night color sets and maps four instruments to their accent, selection ground, and chart fill.
-    - Includes seven component specs and browser previews plus platform icon assets.
+    - Groups accents with selection backgrounds and chart fills for both Paper and Night.
+    - Includes a web theme switch and a guide with copyable platform references.
   demonstrates:
-    - Defines reusable UI rules across four products while retaining distinct visual identities.
+    - Checks generated files, theme behavior and version tags in a GitHub Actions workflow.
     - Packages shared design data for native and web consumers with platform-specific theme resolution.
   limitations:
     - Distribution of the individual apps is not recorded.
     - App projects bundle their own fonts. CSS generation covers color tokens.
   media:
     - asset: small-currents-design/style-guide-paper.png
-      alt: Small Currents style guide introduction and design principles in the Paper theme.
+      alt: Small Currents style guide introduction and switch in the Paper theme.
     - asset: small-currents-design/style-guide-night.png
-      alt: Small Currents style guide introduction and design principles in the Night theme.
+      alt: Small Currents style guide introduction and switch in the Night theme.
     - asset: small-currents-design/style-guide-components.png
-      alt: Component guide with an annotated Trace reading, navigation, and a chart.
-      caption: The throughput and latency values are sample data from the guide.
+      alt: Theme switch at its exported size with a React usage example.
+    - asset: small-currents-design/style-guide-color.png
+      alt: Shared swatches and four accent families above a weekly distance chart.
+      caption: The guide uses sample activity data to show how color roles work together.
   diagrams:
     - id: token-pipeline
       title: How the shared tokens reach each platform
@@ -71,11 +73,11 @@ A Python script generates React Native, Swift, and CSS exports from JSON tokens.
 
 ## Outcomes
 
-Jake uses the system for his personal projects. The repository contains a versioned design package, seven component specs with HTML previews, and a browser style guide. Release v1.8.2 includes the CSS entry point for system appearance.
+Break, Trace, Scratch and Gauge use the same color roles. The guide lets a developer try those roles on an activity chart and copy the matching platform references. Existing apps can keep their original token names and pin a Git tag.
 
 ## Limitations
 
-The guide describes itself as a working draft. Individual app distribution and measured outcomes are not recorded. App projects bundle their own fonts.
+Individual app distribution and measured outcomes are not recorded. App projects bundle their own fonts.
 
 ## What it demonstrates
 

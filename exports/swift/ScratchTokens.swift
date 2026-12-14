@@ -77,57 +77,57 @@ public struct ScratchColor {
 }
 
 public enum ScratchTokens {
-    /** Page ground. Paper by day, Night by night. */
+    /** The main page or canvas. Use raised for a layer above it and track for a recessed control. */
     public static let ground = ScratchColor(ScratchRGBA(246, 245, 241, 1), ScratchRGBA(17, 17, 16, 1))
-    /** Raised layer: Card on paper, Graphite on night (sidebars). Separated from ground by a ground shift and a hairline, never a shadow. */
+    /** Use for sidebars and selected segments. A hairline separates this layer from the page. */
     public static let raised = ScratchColor(ScratchRGBA(252, 251, 248, 1), ScratchRGBA(28, 28, 26, 1))
-    /** Recessed track behind a segmented control or stepper, a step below the ground. The selected segment sits on raised. */
+    /** The recessed surface behind a stepper or segmented control. */
     public static let track = ScratchColor(ScratchRGBA(237, 234, 227, 1), ScratchRGBA(11, 11, 10, 1))
-    /** Primary text, headings and numerals. 16.6:1 on paper, 15.7:1 on night. */
+    /** Use for headings, body text and numbers. Keep the reading in ink even when its status changes. */
     public static let ink = ScratchColor(ScratchRGBA(22, 22, 22, 1), ScratchRGBA(236, 234, 228, 1))
-    /** Secondary text: descriptions, units beside a numeral, inactive segments. 8.4:1 on paper, 8.9:1 on night. */
+    /** Use for supporting text, units beside a number and inactive segments. */
     public static let inkSoft = ScratchColor(ScratchRGBA(74, 72, 67, 1), ScratchRGBA(181, 178, 170, 1))
-    /** Mono labels and metadata (Stone on paper, Ash on night). 4.5:1 and 5.5:1: small caps labels only, never body text. */
+    /** Use for short labels, timestamps and chart axes. Set longer descriptions in soft ink. */
     public static let label = ScratchColor(ScratchRGBA(115, 112, 106, 1), ScratchRGBA(140, 138, 132, 1))
-    /** 1px hairlines between rows, blocks and panels. Full rules divide; partial edges never highlight. */
+    /** A 1px divider between rows, blocks or panels. */
     public static let rule = ScratchColor(ScratchRGBA(22, 22, 22, 0.12), ScratchRGBA(255, 255, 255, 0.1))
-    /** 1px outline of a control: pills, secondary buttons, steppers, the edges of a window. */
+    /** Outline a control or mark both edges of a highlighted interval. */
     public static let ruleStrong = ScratchColor(ScratchRGBA(22, 22, 22, 0.2), ScratchRGBA(255, 255, 255, 0.2))
-    /** Idle marks: empty rating dots, unfilled progress ticks. */
+    /** Empty rating dots and unfilled progress ticks. */
     public static let sand = ScratchColor(ScratchRGBA(216, 211, 201, 1), ScratchRGBA(58, 57, 53, 1))
-    /** Kelp. Break's instrument accent: chart line, live dot, the status dot on the mark, and 'good' on Break's verdicts. Text, 1px lines and dots only. 5.5:1 on paper, 7.9:1 on night. */
+    /** Kelp accent for links, dots and chart lines. Use its selection color for larger surfaces. */
     public static let nominal = ScratchColor(ScratchRGBA(76, 106, 85, 1), ScratchRGBA(147, 174, 152, 1))
-    /** Selected row or cell ground in Break. Never an edge highlight. */
+    /** Kelp selection. Apply it across the whole active row, tab or cell. */
     public static let nominalSelection = ScratchColor(ScratchRGBA(232, 234, 229, 1), ScratchRGBA(33, 36, 32, 1))
-    /** Peak of the chart fade under a nominal line. Fades to nothing at the baseline. */
+    /** Kelp chart fill. Fade from this color under the line to transparent at the baseline. */
     public static let nominalChartFill = ScratchColor(ScratchRGBA(212, 217, 210, 1), ScratchRGBA(43, 48, 43, 1))
-    /** Olive phosphor, after a P1 scope trace. Trace's instrument accent: chart line, sparklines, live dot, progress ticks, and 'good' on Trace's verdicts. 5.4:1 on paper, 9.7:1 on night. */
+    /** Phosphor accent for links, dots and chart lines. Use its selection color for larger surfaces. */
     public static let phosphor = ScratchColor(ScratchRGBA(92, 107, 36, 1), ScratchRGBA(179, 192, 122, 1))
-    /** Selected row or nav item ground in Trace. Never an edge highlight. */
+    /** Phosphor selection. Apply it across the whole active row, tab or cell. */
     public static let phosphorSelection = ScratchColor(ScratchRGBA(234, 234, 225, 1), ScratchRGBA(36, 38, 29, 1))
-    /** Peak of the chart fade under a phosphor line. */
+    /** Phosphor chart fill. Fade from this color under the line to transparent at the baseline. */
     public static let phosphorChartFill = ScratchColor(ScratchRGBA(215, 217, 200, 1), ScratchRGBA(49, 52, 37, 1))
-    /** Cyanotype. Scratch's accent: links, cursor, current state. 7.0:1 on paper, 8.1:1 on night. */
+    /** Cyanotype accent for links, dots and chart lines. Use its selection color for larger surfaces. */
     public static let scratchAccent = ScratchColor(ScratchRGBA(47, 88, 114, 1), ScratchRGBA(142, 174, 196, 1))
-    /** Selected note or row ground in Scratch. Never an edge highlight. */
+    /** Cyanotype selection. Apply it across the whole active row, tab or cell. */
     public static let scratchSelection = ScratchColor(ScratchRGBA(230, 232, 231, 1), ScratchRGBA(32, 36, 38, 1))
-    /** Peak of the chart fade under a cyanotype line. */
+    /** Cyanotype chart fill. Fade from this color under the line to transparent at the baseline. */
     public static let scratchChartFill = ScratchColor(ScratchRGBA(206, 214, 216, 1), ScratchRGBA(42, 48, 52, 1))
-    /** Slate. Gauge's instrument accent: filled ticks when the verdict is good, the live dot, the status dot on the mark, and the menu-bar dot when nothing is low. 6.7:1 on paper, 8.4:1 on night. */
+    /** Slate accent for links, dots and chart lines. Use its selection color for larger surfaces. */
     public static let gaugeAccent = ScratchColor(ScratchRGBA(74, 88, 102, 1), ScratchRGBA(154, 175, 198, 1))
-    /** Selected or hovered row ground in Gauge. Never an edge highlight. */
+    /** Slate selection. Apply it across the whole active row, tab or cell. */
     public static let gaugeSelection = ScratchColor(ScratchRGBA(231, 232, 232, 1), ScratchRGBA(33, 35, 38, 1))
-    /** Peak of the chart fade under a slate line. */
+    /** Slate chart fill. Fade from this color under the line to transparent at the baseline. */
     public static let gaugeChartFill = ScratchColor(ScratchRGBA(211, 215, 219, 1), ScratchRGBA(42, 47, 52, 1))
-    /** Ground of a marked span: Break's best window, Trace's test interval, a found match in Scratch. Always bounded by a rule-strong hairline at each edge; labels sit outside it. */
+    /** Highlight a search match or a time interval. Mark the edges with a strong rule and keep the label outside. */
     public static let window = ScratchColor(ScratchRGBA(231, 228, 221, 1), ScratchRGBA(36, 34, 30, 1))
-    /** Verdict 'fair' in every instrument. 5.6:1 on paper, 6.5:1 on night. */
+    /** Signals a warning or a fair reading. Pair it with a word or count. */
     public static let ochre = ScratchColor(ScratchRGBA(124, 93, 41, 1), ScratchRGBA(178, 147, 98, 1))
-    /** Verdict 'poor', the Stop ring, and the only signal for a destructive action (clay text, never a red panel). 4.9:1 on paper, 6.4:1 on night. */
+    /** Use for stop controls, destructive actions and poor readings. Keep the surrounding surface neutral. */
     public static let clay = ScratchColor(ScratchRGBA(160, 88, 63, 1), ScratchRGBA(197, 135, 111, 1))
-    /** Studio accent. Studio surfaces only (site, guide), never inside an app. 7.6:1 on paper, 8.8:1 on night. */
+    /** The Small Currents studio accent, used for links and section numbers in this guide. */
     public static let survey = ScratchColor(ScratchRGBA(51, 74, 148, 1), ScratchRGBA(160, 177, 219, 1))
-    /** Text selection on studio surfaces only. */
+    /** Text selection on Small Currents studio pages. */
     public static let surveyWash = ScratchColor(ScratchRGBA(219, 221, 228, 1), ScratchRGBA(42, 48, 66, 1))
 
     /** Scratch (SC-03) instrument: its accent and the two grounds tinted from it. */

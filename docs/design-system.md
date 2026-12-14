@@ -2,11 +2,7 @@
 
 Quiet, instrument-like software that looks like a well-made field notebook. Calm, precise, analog, never flashy.
 
-One shared language for four instruments: **Break** (surf conditions), **Trace** (network analyzer), **Scratch** (fast notes) and **Gauge** (AI usage). The anatomy stays the same across all of them; only the accent changes.
-
-If it could belong in a well-kept field station, a darkroom, a lab notebook, or a 1980s precision instrument redesigned by a modern Apple team, it is on target. Benchmarks: Braun, Tektronix and HP bench instruments, NASA mission control, Apple Hardware Test, field notebooks.
-
-This system holds the values and rules that code reads. The *Small Currents Style Guide* is the editorial companion; when a value changes, it changes here first.
+Start with the reading. Pick the type that makes it easiest to compare, then use color to show selection and state. Break, Trace, Scratch and Gauge are four examples of this approach.
 
 ## Principles
 
@@ -16,23 +12,20 @@ This system holds the values and rules that code reads. The *Small Currents Styl
 
 ## Color
 
-Every app runs on **Paper** (light) and **Night** (dark), and every color has a separate value for each. Never use one hex on both grounds.
+Each color has a **Paper** and a **Night** value. Use the semantic reference so it follows appearance. The [interactive palette](https://jforaker.github.io/small-currents-design/style-guide/#color) shows both themes and copies references for CSS, React Native and SwiftUI.
 
-Accents are pigments, not screens: kelp, olive phosphor, cyanotype, slate, ochre, clay. Low chroma, darkened for paper, lifted and greyed for night.
+### Accent families
 
-### Instrument accents
+Pick a family for the surface you’re designing. Each family supplies a line color, a selection ground and a chart fill. For example, the same Cyanotype used for links in Scratch can draw a distance chart in an activity tracker.
 
-Each instrument owns one accent. It says *which instrument this is*: the chart line, sparklines, live dot, progress ticks and the status dot on the mark.
+| Family | Accent | Selection | Chart fill | Example |
+| --- | --- | --- | --- | --- |
+| Kelp | `nominal` | `nominal-selection` | `nominal-chart-fill` | Break |
+| Phosphor | `phosphor` | `phosphor-selection` | `phosphor-chart-fill` | Trace |
+| Cyanotype | `scratch-accent` | `scratch-selection` | `scratch-chart-fill` | Scratch |
+| Slate | `gauge-accent` | `gauge-selection` | `gauge-chart-fill` | Gauge |
 
-| Instrument | Accent | Paper | Night | Selection | Chart fill |
-|---|---|---|---|---|---|
-| Break | `nominal` (kelp) | #4C6A55 | #93AE98 | `nominal-selection` | `nominal-chart-fill` |
-| Trace | `phosphor` (olive) | #5C6B24 | #B3C07A | `phosphor-selection` | `phosphor-chart-fill` |
-| Scratch | `scratch-accent` (cyanotype) | #2F5872 | #8EAEC4 | `scratch-selection` | `scratch-chart-fill` |
-| Gauge | `gauge-accent` (slate) | #4A5866 | #9AAFC6 | `gauge-selection` | `gauge-chart-fill` |
-| Studio | `survey` | #334A94 | #A0B1DB | — | — |
-
-`survey` lives on studio surfaces (site, guide), never inside an app.
+Survey is the studio accent for the site and guide. Survey Wash is its text selection color.
 
 ### Verdicts
 
@@ -68,7 +61,7 @@ Three voices and a mark:
 
 Wordmarks are typed, not drawn: Cutive Mono caps with a Plex Mono descriptor at about 2/5 size (SURF CONDITIONS, NETWORK ANALYZER, FAST NOTES, AI USAGE) and "by Small Currents". The only accent on a mark is its status dot.
 
-Each instrument carries a model number, set in label mono beside the mark and on the About screen: **SC-01** Break, **SC-02** Trace, **SC-03** Scratch, **SC-04** Gauge. New instruments take the next number; numbers are never reused.
+Each Small Currents instrument carries a model number, set in label mono beside the mark and on the About screen: **SC-01** Break, **SC-02** Trace, **SC-03** Scratch, **SC-04** Gauge. New instruments take the next number; numbers are never reused.
 
 ## App icons
 
@@ -87,11 +80,15 @@ Each instrument's icon rereads one familiar shape, built the same way:
 
 A menu-bar instrument (Gauge) uses a monochrome template glyph, never tinted, so macOS can invert it. Beside it sits one small dot that is live: it takes the verdict color of the lowest reading (accent, `ochre` or `clay`). It is the only icon in the family whose color changes with state.
 
-The files are in the App icons asset group.
+The [icon directory](../icons/) holds the platform assets.
 
 ## Components
 
-Each card shows the component in the instrument and ground it comes from. Swap the accent; keep the anatomy.
+The [Paper / Night switch](../README.md#paper--night-switch-in-react) ships for React and plain JavaScript. The icon is 32px inside a 44px button. It shows the current theme and names the next action for screen readers.
+
+### App patterns
+
+These examples describe how to put the tokens together in an app. Each app implements its own controls.
 
 - **Reading**: label, big light numeral, unit; a sparkline and its peak to the right, divided by a full hairline.
 - **Navigation**: mono labels with ⌘ shortcuts; the active item is a selection ground, nothing else.
@@ -118,12 +115,4 @@ Say what the instrument sees. Numbers before adjectives. Sentence case, full sto
 
 ## Exports
 
-`tokens.json` is the source of truth. `exports/react-native/tokens.ts` and `exports/swift/ScratchTokens.swift` are generated from it for the apps. The React Native export has: Paper and Night color sets, the instrument map (accent, selection, chart fill, model number), type styles in points, spacing, radius, and a `useTokens(instrument, override?)` hook. Change a value here first, then regenerate the export; never edit the export by hand. The font names in `fontFaces` must match the font files each app bundles.
-
-## Open items
-
-- Gauge still reads a local token file; switch it to the Swift export in `@scratch-studios/design` v1.6.0.
-
-- Studio mark: square-with-slash glyph versus type-only wordmark is unconfirmed.
-- `survey-wash` on night is proposed and unused so far.
-- The studio is now Small Currents and model numbers are SC-01 to SC-04. As of v1.7.1, the repo and package are named `small-currents-design`. Consumers migrating from `@scratch-studios/design` must update their dependency key, imports, and native paths into `node_modules`. The Swift file remains `ScratchTokens.swift`.
+The [token source](../tokens/tokens.json) drives CSS, React Native and Swift. See the [platform examples](../README.md#use-the-tokens-in-another-project) for installation and the [release process](../README.md#releasing-a-change) for updates.
